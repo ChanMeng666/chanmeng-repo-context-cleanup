@@ -31,6 +31,21 @@
   - Unix: `find <wt> -maxdepth 3 -type l`, then `rm <link>` (no `-r`).
 - Then `git worktree remove <wt>` and `git worktree prune`.
 
+## Git locks
+
+A read-only command such as `git status` still writes `.git/index.lock` to refresh the index. If it
+hangs or is killed (a tool timeout), the lock stays and every later git operation in that checkout
+fails ("Unable to create index.lock: File exists"), including the user's GUI client.
+
+- Run agent git commands with `GIT_OPTIONAL_LOCKS=0` (set it once in the agent's environment), so
+  read-only commands never take the lock.
+- Never run `git status --ignored` or `ls-files --others --ignored` over a tree that may contain
+  orphaned worktree folders: a `node_modules` link back to the repo root makes git walk in circles.
+  Clean orphaned worktree folders (folders under the worktrees directory that `git worktree list`
+  does not show) as part of the cleanup, links first.
+- Recovering a stale lock: confirm no git process is running for that repo, check the lock is empty
+  and older than any running git process, stop only the hung process you started, then delete the lock.
+
 ## Shared checkouts
 
 - Another agent session may be using the main checkout. Never `pull`, `checkout`, `reset` or `stash`

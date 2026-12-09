@@ -1,4 +1,4 @@
-# repo-context-cleanup
+# chanmeng-repo-context-cleanup — a Claude Code skill for cleaning up projects for AI agents
 
 An agent skill for **periodic cleanup of software projects so AI coding agents waste no context.**
 
@@ -35,15 +35,15 @@ hand-written agent instruction text from 299 KB to 202 KB, and a test-file heade
 **Claude Code (plugin):**
 
 ```
-/plugin marketplace add ChanMeng666/repo-context-cleanup
-/plugin install repo-context-cleanup@repo-context-cleanup
+/plugin marketplace add ChanMeng666/chanmeng-repo-context-cleanup
+/plugin install chanmeng-repo-context-cleanup@chanmeng-repo-context-cleanup
 ```
 
-**Claude Code (plain skill):** copy `skills/repo-context-cleanup/` into `~/.claude/skills/` (all
+**Claude Code (plain skill):** copy `skills/chanmeng-repo-context-cleanup/` into `~/.claude/skills/` (all
 projects) or `<project>/.claude/skills/` (one project).
 
 **Other agents** (Codex, Cursor, Gemini CLI, …): the skill is plain Markdown plus three small scripts.
-Point your agent at `skills/repo-context-cleanup/SKILL.md`, or copy the folder to wherever your agent
+Point your agent at `skills/chanmeng-repo-context-cleanup/SKILL.md`, or copy the folder to wherever your agent
 loads skills from.
 
 ## Use
@@ -60,7 +60,7 @@ yours to answer before it changes anything.
 ## What's inside
 
 ```
-skills/repo-context-cleanup/
+skills/chanmeng-repo-context-cleanup/
   SKILL.md                 the workflow (phases 1–7) and the hard safety rules
   references/
     audit.md               audit areas, auditor brief, what to look for, how to measure
@@ -80,10 +80,10 @@ The scripts need `git`, `bash` and Node 18+. They only read; `stale-local.sh --f
 remote-tracking refs. `history-scan.mjs` is a heuristic: review its hits before pinning a baseline.
 
 ```bash
-bash skills/repo-context-cleanup/scripts/inventory.sh path/to/repo
-node skills/repo-context-cleanup/scripts/history-scan.mjs AGENTS.md .claude/rules docs/agents
-node skills/repo-context-cleanup/scripts/history-scan.mjs --comments src
-bash skills/repo-context-cleanup/scripts/stale-local.sh path/to/repo [--fetch]
+bash skills/chanmeng-repo-context-cleanup/scripts/inventory.sh path/to/repo
+node skills/chanmeng-repo-context-cleanup/scripts/history-scan.mjs AGENTS.md .claude/rules docs/agents
+node skills/chanmeng-repo-context-cleanup/scripts/history-scan.mjs --comments src
+bash skills/chanmeng-repo-context-cleanup/scripts/stale-local.sh path/to/repo [--fetch]
 ```
 
 ## Principles
@@ -93,6 +93,11 @@ bash skills/repo-context-cleanup/scripts/stale-local.sh path/to/repo [--fetch]
 - Move before delete; owner decisions move verbatim; never delete unpushed work.
 - The project's own local checks only; CI is the merge evidence.
 - Fix the text, never loosen a guard to pass.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md); changes are listed in [CHANGELOG.md](CHANGELOG.md). Run
+`node scripts/validate.mjs` before a pull request.
 
 ## License
 

@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate skill structure
+        run: node scripts/validate.mjs
+
+      - name: Claude Code validates the plugin and marketplace
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate --strict .claude-plugin/plugin.json
+          npx -y @anthropic-ai/claude-code plugin validate --strict .
+
+      - name: Plugin manifests are valid JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('.claude-plugin/plugin.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('.claude-plugin/marketplace.json','utf8'))"

@@ -1,5 +1,5 @@
 ---
-name: repo-context-cleanup
+name: chanmeng-repo-context-cleanup
 description: Periodic cleanup of a software project (or several) so AI coding agents waste no context. Finds redundant, duplicated, outdated or misplaced docs, oversized agent instruction files (AGENTS.md, CLAUDE.md, rules, commands, skills), finished plans, history-laden comments, bloated agent memory and local litter; then slims, moves, archives and deletes them, and pairs every cleanup with a test or CI guard so the text cannot grow back. Use when the user asks to clean up, slim down, declutter, reorganise or "make AI-friendly" a repo, its docs or its agent instructions, or to run a periodic cleanup across their projects.
 ---
 

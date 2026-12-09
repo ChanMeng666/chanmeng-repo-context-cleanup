@@ -1,9 +1,27 @@
 {
-  "name": "repo-context-cleanup",
-  "version": "0.1.0",
-  "description": "Periodic cleanup of software projects so AI coding agents waste no context: audit, slim, move, archive, and guard every cleanup so it cannot grow back.",
-  "author": { "name": "Chan Meng" },
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "chanmeng-repo-context-cleanup",
+  "version": "0.2.0",
+  "description": "Periodic, guarded cleanup of software projects so AI coding agents waste no context: audit docs, agent instruction files (AGENTS.md, CLAUDE.md, rules), plans, comments, agent memory and local litter; slim, move and archive them; and add a test or CI guard for every cleanup so it cannot grow back.",
+  "author": {
+    "name": "Chan Meng",
+    "url": "https://github.com/ChanMeng666"
+  },
+  "homepage": "https://github.com/ChanMeng666/chanmeng-repo-context-cleanup",
+  "repository": "https://github.com/ChanMeng666/chanmeng-repo-context-cleanup",
   "license": "MIT",
-  "repository": "https://github.com/ChanMeng666/repo-context-cleanup",
-  "keywords": ["cleanup", "documentation", "agents-md", "claude-md", "context", "agent-skill"]
+  "keywords": [
+    "chanmeng-repo-context-cleanup",
+    "agent-skills",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agents-md",
+    "claude-md",
+    "context-engineering",
+    "documentation",
+    "repo-cleanup",
+    "developer-tools",
+    "ai-agents"
+  ]
 }

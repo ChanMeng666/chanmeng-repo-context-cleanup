@@ -1,13 +1,28 @@
 {
-  "name": "repo-context-cleanup",
-  "description": "Agent skill for periodic, guarded cleanup of software projects so AI coding agents waste no context.",
+  "name": "chanmeng-repo-context-cleanup",
+  "description": "Chan Meng's Claude Code skill for periodic, guarded cleanup of software projects so AI coding agents waste no context.",
   "owner": {
-    "name": "Chan Meng"
+    "name": "Chan Meng",
+    "url": "https://github.com/ChanMeng666"
   },
   "plugins": [
     {
-      "name": "repo-context-cleanup",
-      "source": "./"
+      "name": "chanmeng-repo-context-cleanup",
+      "source": "./",
+      "description": "Periodic, guarded cleanup of software projects so AI coding agents waste no context: audit docs, agent instruction files, plans, comments, agent memory and local litter; slim, move and archive them; and guard every cleanup so it cannot grow back.",
+      "category": "productivity",
+      "tags": [
+        "agent-skills",
+        "claude-code",
+        "agents-md",
+        "claude-md",
+        "context-engineering",
+        "documentation",
+        "repo-cleanup",
+        "developer-tools",
+        "ai-agents",
+        "claude-skills"
+      ]
     }
   ]
 }

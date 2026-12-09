@@ -1,0 +1,13 @@
+{
+  "name": "repo-context-cleanup",
+  "description": "Agent skill for periodic, guarded cleanup of software projects so AI coding agents waste no context.",
+  "owner": {
+    "name": "Chan Meng"
+  },
+  "plugins": [
+    {
+      "name": "repo-context-cleanup",
+      "source": "./"
+    }
+  ]
+}
